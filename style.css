@@ -126,3 +126,13 @@ select { font: inherit; background: var(--bg2); color: var(--text); border: 2px 
   font-size: 13px;
 }
 .foot a { color: var(--accent2); }
+
+.langs button { white-space: nowrap; }
+@media (max-width: 600px) {
+  .top { padding: 10px 12px 4px; }
+  .brand h1 { font-size: 20px; }
+  .layout { padding: 6px 12px 10px; }
+  .hud { left: 5px; top: 3px; }
+  .clock { font-size: 14px; }
+  .read { font-size: 9px; }
+}
