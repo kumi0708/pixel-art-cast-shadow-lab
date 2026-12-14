@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pixel Art Cast Shadow Lab</title>
+  <meta name="description" content="Pixel art cast shadows from the sprite's own frame: shear + squash + multiply, rendered at native resolution." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Pixel Art Cast Shadow Lab</h1>
+      <p class="sub" data-i18n="subtitle"></p>
+    </div>
+    <div class="langs">
+      <button data-lang="ja" type="button">日本語</button>
+      <button data-lang="en" type="button">EN</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap">
+      <div class="stage" id="stage">
+        <canvas id="game" width="640" height="360"></canvas>
+        <div class="hud">
+          <div class="clock"><span id="clockIcon">☀</span> <span id="clock">09:30</span></div>
+          <div class="read" id="readout"></div>
+        </div>
+      </div>
+      <p class="formula" data-i18n="formula"></p>
+      <p class="hint" data-i18n="controls"></p>
+    </section>
+
+    <aside class="panel">
+      <fieldset>
+        <legend data-i18n="grpTime"></legend>
+        <label class="row">
+          <span data-i18n="time"></span>
+          <input type="range" id="time" min="0" max="23.99" step="0.01" value="8" />
+        </label>
+        <div class="row buttons">
+          <button type="button" id="playBtn"></button>
+          <label class="inline"><span data-i18n="speed"></span>
+            <select id="speed">
+              <option value="0.25">×0.25</option>
+              <option value="1" selected>×1</option>
+              <option value="4">×4</option>
+            </select>
+          </label>
+        </div>
+        <div class="row buttons presets">
+          <button type="button" data-time="7" data-i18n="morning"></button>
+          <button type="button" data-time="12" data-i18n="noon"></button>
+          <button type="button" data-time="17" data-i18n="evening"></button>
+          <button type="button" data-time="22" data-i18n="night"></button>
+        </div>
+        <label class="check"><input type="checkbox" id="linkSun" checked /> <span data-i18n="linkSun"></span></label>
+        <p class="note" data-i18n="linkSunHint"></p>
+        <label class="row">
+          <span><span data-i18n="lean"></span> <b id="leanVal"></b></span>
+          <input type="range" id="lean" min="-0.75" max="0.75" step="0.01" value="-0.45" />
+        </label>
+        <label class="row">
+          <span><span data-i18n="squash"></span> <b id="squashVal"></b></span>
+          <input type="range" id="squash" min="0.04" max="0.6" step="0.005" value="0.228" />
+        </label>
+        <label class="check"><input type="checkbox" id="autoSquash" checked /> <span data-i18n="autoSquash"></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="grpLook"></legend>
+        <label class="row color">
+          <span data-i18n="shade"></span>
+          <input type="color" id="shade" value="#667099" />
+        </label>
+        <div class="row">
+          <span data-i18n="blend"></span>
+          <label class="radio"><input type="radio" name="blend" value="multiply" checked /> <span data-i18n="blendMul"></span></label>
+          <label class="radio"><input type="radio" name="blend" value="black" /> <span data-i18n="blendBlack"></span></label>
+        </div>
+        <div class="row">
+          <span data-i18n="res"></span>
+          <label class="radio"><input type="radio" name="res" value="native" checked /> <span data-i18n="resNative"></span></label>
+          <label class="radio"><input type="radio" name="res" value="screen" /> <span data-i18n="resScreen"></span></label>
+        </div>
+        <label class="check"><input type="checkbox" id="merge" /> <span data-i18n="merge"></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="grpExt"></legend>
+        <label class="check"><input type="checkbox" id="lampShadows" checked /> <span data-i18n="lampShadows"></span></label>
+        <label class="check"><input type="checkbox" id="clouds" checked /> <span data-i18n="clouds"></span></label>
+        <label class="check"><input type="checkbox" id="jumpBug" /> <span data-i18n="jumpBug"></span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="grpDebug"></legend>
+        <label class="check"><input type="checkbox" id="guides" /> <span data-i18n="guides"></span></label>
+        <label class="check"><input type="checkbox" id="hideSprites" /> <span data-i18n="hideSprites"></span></label>
+      </fieldset>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="footer"></span>
+    <a href="https://www.spritecook.ai/blog/pixel-art-cast-shadow-from-sprite-godot-unity" target="_blank" rel="noopener">SpriteCook — How to make a pixel art cast shadow from your sprite</a>
+    · <a href="https://github.com/kumi0708/pixel-art-cast-shadow-lab" target="_blank" rel="noopener">GitHub</a>
+    · <span data-i18n="howto"></span>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
